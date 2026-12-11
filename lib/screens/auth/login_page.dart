@@ -8,6 +8,7 @@ import '../../widgets/primary_button.dart';
 import '../../widgets/social_button.dart';
 import 'forgot_password_page.dart';
 import 'register_page.dart';
+import '../home/home_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -30,21 +31,47 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  Future<void> _login() async {
-    FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate()) return;
+  // Future<void> _login() async {
+  //   FocusScope.of(context).unfocus();
+  //   if (!_formKey.currentState!.validate()) return;
 
-    setState(() => _loading = true);
+  //   setState(() => _loading = true);
 
-    // TODO: call your login API here.
-    // If _remember is true, store the token (flutter_secure_storage).
-    await Future.delayed(const Duration(seconds: 1));
+  //   // TODO: call your login API here.
+  //   // If _remember is true, store the token (flutter_secure_storage).
+  //   await Future.delayed(const Duration(seconds: 1));
 
-    if (!mounted) return;
-    setState(() => _loading = false);
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Login successful (demo)')));
-  }
+  //   if (!mounted) return;
+  //   setState(() => _loading = false);
+  //   ScaffoldMessenger.of(context)
+  //       .showSnackBar(const SnackBar(content: Text('Login successful (demo)')));
+  // }
+  
+  //replace above code by pradip to redirect to home page after login
+
+Future<void> _login() async {
+  FocusScope.of(context).unfocus();
+
+  if (!_formKey.currentState!.validate()) return;
+
+  setState(() => _loading = true);
+
+  // Simulate login for demo purposes
+  await Future.delayed(const Duration(seconds: 1));
+
+  if (!mounted) return;
+
+  setState(() => _loading = false);
+
+  // Navigate to Home Screen
+  Navigator.pushReplacement(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const HomePage(),
+    ),
+  );
+}
+
 
   @override
   Widget build(BuildContext context) {
