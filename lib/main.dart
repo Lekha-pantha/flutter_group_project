@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import 'core/app_theme.dart';
 import 'screens/splash/splash_page.dart';
@@ -10,7 +12,7 @@ class PoshakApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       title: 'Poshak',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
