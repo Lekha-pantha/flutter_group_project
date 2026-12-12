@@ -6,6 +6,7 @@ import '../../core/app_colors.dart';
 import 'controllers/home_controller.dart';
 import 'widgets/home_header.dart';
 import 'widgets/home_search_bar.dart';
+import 'widgets/promo_banner.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -58,6 +59,11 @@ class _HomePageState extends State<HomePage> {
               ),
 
               const SizedBox(height: 20),
+
+              // Promotional Banner
+              const PromoBanner(),
+
+              const SizedBox(height: 25),
 
               // Temporary content placeholder
               const Text(
