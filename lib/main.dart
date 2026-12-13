@@ -18,5 +18,5 @@ class PoshakApp extends StatelessWidget {
       theme: AppTheme.light,
       home: const SplashPage(),
     );
-  }
+  }       
 }

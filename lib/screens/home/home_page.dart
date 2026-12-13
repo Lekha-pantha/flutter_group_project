@@ -7,6 +7,8 @@ import 'controllers/home_controller.dart';
 import 'widgets/home_header.dart';
 import 'widgets/home_search_bar.dart';
 import 'widgets/promo_banner.dart';
+import 'widgets/category_section.dart';
+import 'widgets/product_section.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -39,7 +41,7 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: AppColors.bg,
 
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
             horizontal: 20,
             vertical: 12,
@@ -62,8 +64,15 @@ class _HomePageState extends State<HomePage> {
 
               // Promotional Banner
               const PromoBanner(),
-
               const SizedBox(height: 25),
+
+              // Category Section
+              CategorySection(controller: controller),
+              const SizedBox(height: 25),
+
+              // Product Section
+              ProductSection(controller: controller),
+              const SizedBox(height: 30),
 
               // Temporary content placeholder
               const Text(
