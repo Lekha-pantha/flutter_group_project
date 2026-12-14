@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/home_controller.dart';
+import '../product_details_screen.dart';
 import 'product_card.dart';
 
 class ProductSection extends StatelessWidget {
@@ -48,15 +49,29 @@ class ProductSection extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: products.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate:
+                const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 14,
               mainAxisSpacing: 12,
               mainAxisExtent: 235,
             ),
             itemBuilder: (context, index) {
+              final product = products[index];
+
               return ProductCard(
-                product: products[index],
+                product: product,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          ProductDetailsScreen(
+                        product: product,
+                      ),
+                    ),
+                  );
+                },
               );
             },
           );
