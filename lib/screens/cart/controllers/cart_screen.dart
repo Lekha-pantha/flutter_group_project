@@ -1,11 +1,9 @@
-
-import 'package:basket/core/app_colors.dart';
-import 'package:basket/screens/cart/controllers/cart_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/app_colors.dart';
-import 'controllers/cart_controller.dart';
+import '../../../core/app_colors.dart';
+import '../../checkout/checkout_screen.dart';
+import 'cart_controller.dart';
 
 class CartScreen extends StatelessWidget {
   CartScreen({super.key});
@@ -150,6 +148,16 @@ class CartScreen extends StatelessWidget {
                                 ),
                               ),
 
+                              const SizedBox(height: 3),
+
+                              Text(
+                                'Item total: Rs. ${(item.product.price * item.quantity).toStringAsFixed(0)}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
+
                               const SizedBox(height: 8),
 
                               Row(
@@ -288,15 +296,7 @@ class CartScreen extends StatelessWidget {
                     width: double.infinity,
                     height: 52,
                     child: ElevatedButton(
-                      onPressed: () {
-                        Get.snackbar(
-                          'Coming Soon',
-                          'Checkout will be available in the next phase.',
-                          snackPosition: SnackPosition.BOTTOM,
-                          backgroundColor: AppColors.ink,
-                          colorText: Colors.white,
-                        );
-                      },
+                      onPressed: () => Get.to(() => const CheckoutScreen()),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.ink,
                         foregroundColor: Colors.white,
@@ -305,7 +305,7 @@ class CartScreen extends StatelessWidget {
                         ),
                       ),
                       child: const Text(
-                        'PROCEED TO CHECKOUT',
+                        'PROCEED TO PAYMENT',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1,

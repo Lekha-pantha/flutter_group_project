@@ -13,6 +13,8 @@ class CustomTextField extends StatefulWidget {
   final TextInputAction textInputAction;
   final bool isPassword;
   final int? maxLength;
+  final int maxLines;
+  final TextCapitalization textCapitalization;
   final List<TextInputFormatter>? inputFormatters;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
@@ -28,6 +30,8 @@ class CustomTextField extends StatefulWidget {
     this.textInputAction = TextInputAction.next,
     this.isPassword = false,
     this.maxLength,
+    this.maxLines = 1,
+    this.textCapitalization = TextCapitalization.none,
     this.inputFormatters,
     this.onChanged,
     this.onSubmitted,
@@ -67,6 +71,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
           textInputAction: widget.textInputAction,
           obscureText: widget.isPassword && _hidden,
           maxLength: widget.maxLength,
+          maxLines: widget.maxLines,
+          textCapitalization: widget.textCapitalization,
           inputFormatters: widget.inputFormatters,
           onChanged: widget.onChanged,
           onFieldSubmitted: widget.onSubmitted,
@@ -76,26 +82,26 @@ class _CustomTextFieldState extends State<CustomTextField> {
             counterText: '',
             hintText: widget.hint,
             hintStyle:
-                const TextStyle(color: Color(0xFFB0AAA3), fontSize: 14.5),
+            const TextStyle(color: Color(0xFFB0AAA3), fontSize: 14.5),
             prefixIcon:
-                Icon(widget.icon, size: 20, color: AppColors.textMuted),
+            Icon(widget.icon, size: 20, color: AppColors.textMuted),
             suffixIcon: widget.isPassword
                 ? IconButton(
-                    splashRadius: 20,
-                    onPressed: () => setState(() => _hidden = !_hidden),
-                    icon: Icon(
-                      _hidden
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      size: 20,
-                      color: AppColors.textMuted,
-                    ),
-                  )
+              splashRadius: 20,
+              onPressed: () => setState(() => _hidden = !_hidden),
+              icon: Icon(
+                _hidden
+                    ? Icons.visibility_off_outlined
+                    : Icons.visibility_outlined,
+                size: 20,
+                color: AppColors.textMuted,
+              ),
+            )
                 : null,
             filled: true,
             fillColor: AppColors.surface,
             contentPadding:
-                const EdgeInsets.symmetric(vertical: 17, horizontal: 16),
+            const EdgeInsets.symmetric(vertical: 17, horizontal: 16),
             border: _border(AppColors.border),
             enabledBorder: _border(AppColors.border),
             focusedBorder: _border(AppColors.ink, 1.4),

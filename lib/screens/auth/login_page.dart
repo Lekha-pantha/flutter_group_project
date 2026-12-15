@@ -46,32 +46,29 @@ class _LoginPageState extends State<LoginPage> {
   //   ScaffoldMessenger.of(context)
   //       .showSnackBar(const SnackBar(content: Text('Login successful (demo)')));
   // }
-  
+
   //replace above code by pradip to redirect to home page after login
 
-Future<void> _login() async {
-  FocusScope.of(context).unfocus();
+  Future<void> _login() async {
+    FocusScope.of(context).unfocus();
 
-  if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) return;
 
-  setState(() => _loading = true);
+    setState(() => _loading = true);
 
-  // Simulate login for demo purposes
-  await Future.delayed(const Duration(seconds: 1));
+    // Simulate login for demo purposes
+    await Future.delayed(const Duration(seconds: 1));
 
-  if (!mounted) return;
+    if (!mounted) return;
 
-  setState(() => _loading = false);
+    setState(() => _loading = false);
 
-  // Navigate to Home Screen
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const HomePage(),
-    ),
-  );
-}
-
+    // Navigate to Home Screen
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const HomePage()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -122,8 +119,10 @@ Future<void> _login() async {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        const Text('Remember me',
-                            style: TextStyle(fontSize: 13.5)),
+                        const Text(
+                          'Remember me',
+                          style: TextStyle(fontSize: 13.5),
+                        ),
                       ],
                     ),
                   ),
@@ -132,7 +131,8 @@ Future<void> _login() async {
                   onPressed: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (_) => const ForgotPasswordPage()),
+                      builder: (_) => const ForgotPasswordPage(),
+                    ),
                   ),
                   child: const Text(
                     'Forgot password?',
@@ -146,16 +146,24 @@ Future<void> _login() async {
               ],
             ),
             const SizedBox(height: 16),
-            PrimaryButton(text: 'Sign in', loading: _loading, onPressed: _login),
+            PrimaryButton(
+              text: 'Sign in',
+              loading: _loading,
+              onPressed: _login,
+            ),
             const SizedBox(height: 26),
             Row(
               children: const [
                 Expanded(child: Divider(color: AppColors.border)),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 14),
-                  child: Text('or continue with',
-                      style: TextStyle(
-                          fontSize: 12.5, color: AppColors.textMuted)),
+                  child: Text(
+                    'or continue with',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
                 ),
                 Expanded(child: Divider(color: AppColors.border)),
               ],
@@ -172,8 +180,10 @@ Future<void> _login() async {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text("Don't have an account?",
-                    style: TextStyle(color: AppColors.textMuted)),
+                const Text(
+                  "Don't have an account?",
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
                 TextButton(
                   onPressed: () => Navigator.push(
                     context,
