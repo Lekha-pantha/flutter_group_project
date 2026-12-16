@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import '../../core/app_colors.dart';
 import '../../models/product_model.dart';
 import '../cart/controllers/cart_controller.dart';
-import '../cart/cart_screen.dart';
+// import '../cart/controllers/cart_screen.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   final Product product;

@@ -1,3 +1,4 @@
+import 'package:basket/navigation/main_navigation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/app_colors.dart';
@@ -8,7 +9,7 @@ import '../../widgets/primary_button.dart';
 import '../../widgets/social_button.dart';
 import 'forgot_password_page.dart';
 import 'register_page.dart';
-import '../home/home_page.dart';
+// import '../home/home_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -66,12 +67,9 @@ Future<void> _login() async {
   // Navigate to Home Screen
   Navigator.pushReplacement(
     context,
-    MaterialPageRoute(
-      builder: (context) => const HomePage(),
-    ),
+    MaterialPageRoute(builder: (context) => const MainNavigation()),
   );
 }
-
 
   @override
   Widget build(BuildContext context) {
