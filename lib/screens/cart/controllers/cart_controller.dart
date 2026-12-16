@@ -24,8 +24,8 @@ class CartController extends GetxController {
     String? size,
   }) {
     final existingIndex = cartItems.indexWhere(
-      (item) =>
-          item.product.id == product.id &&
+          (item) =>
+      item.product.id == product.id &&
           item.selectedSize == size,
     );
 
@@ -74,18 +74,22 @@ class CartController extends GetxController {
     cartItems.removeAt(index);
   }
 
+  void clearCart() {
+    cartItems.clear();
+  }
+
   int get totalItems {
     return cartItems.fold(
       0,
-      (total, item) => total + item.quantity,
+          (total, item) => total + item.quantity,
     );
   }
 
   double get totalPrice {
     return cartItems.fold(
       0,
-      (total, item) =>
-          total + (item.product.price * item.quantity),
+          (total, item) =>
+      total + (item.product.price * item.quantity),
     );
   }
 }
