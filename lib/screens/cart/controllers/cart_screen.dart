@@ -4,8 +4,8 @@ import 'package:basket/screens/cart/controllers/cart_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../core/app_colors.dart';
-import 'controllers/cart_controller.dart';
+// import '../../core/app_colors.dart';
+// import 'controllers/cart_controller.dart';
 
 class CartScreen extends StatelessWidget {
   CartScreen({super.key});
