@@ -23,7 +23,7 @@ class PrimaryButton extends StatelessWidget {
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.ink,
-          disabledBackgroundColor: AppColors.ink.withOpacity(0.75),
+          disabledBackgroundColor: AppColors.ink.withValues(alpha: 0.75),
           foregroundColor: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(

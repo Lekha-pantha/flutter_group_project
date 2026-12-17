@@ -16,7 +16,9 @@ class HomeController extends GetxController {
     'Men',
     'Women',
     'Shoes',
+    'Gadgets',
     'Accessories',
+
   ];
 
   // Currently selected category
