@@ -5,7 +5,20 @@ import 'package:get/get.dart';
 import 'core/app_theme.dart';
 import 'screens/splash/splash_page.dart';
 
-void main() => runApp(const PoshakApp());
+import 'screens/cart/controllers/cart_controller.dart';
+import 'screens/wishlist/wishlist_controller.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Register Cart Controller globally
+  Get.put(CartController(), permanent: true);
+
+  // Register Wishlist Controller globally
+  Get.put(WishlistController(), permanent: true);
+
+  runApp(const PoshakApp());
+}
 
 class PoshakApp extends StatelessWidget {
   const PoshakApp({super.key});
@@ -18,5 +31,5 @@ class PoshakApp extends StatelessWidget {
       theme: AppTheme.light,
       home: const SplashPage(),
     );
-  }       
+  }
 }

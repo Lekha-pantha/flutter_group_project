@@ -18,6 +18,7 @@ class CategorySection extends StatelessWidget {
     Icons.man_rounded,
     Icons.woman_rounded,
     Icons.directions_walk_rounded,
+    Icons.devices_rounded,
     Icons.shopping_bag_outlined,
   ];
 
@@ -31,59 +32,82 @@ class CategorySection extends StatelessWidget {
           child: Text(
             'Categories',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 19,
               fontWeight: FontWeight.bold,
               color: AppColors.ink,
             ),
           ),
         ),
+
         const SizedBox(height: 16),
 
         Obx(() {
-          // Read the observable inside this Obx builder.
           final selectedIndex =
               controller.selectedCategoryIndex.value;
 
           return SizedBox(
-            height: 95,
+            height: 105,
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               scrollDirection: Axis.horizontal,
               itemCount: controller.categories.length,
-              separatorBuilder: (context, index) =>
+              separatorBuilder: (_, _) =>
                   const SizedBox(width: 18),
+
               itemBuilder: (context, index) {
                 final isSelected = selectedIndex == index;
 
                 return GestureDetector(
-                  onTap: () => controller.selectCategory(index),
+                  onTap: () {
+                    controller.selectCategory(index);
+                  },
+
                   child: Column(
                     children: [
-                      Container(
-                        height: 60,
-                        width: 60,
+                      AnimatedContainer(
+                        duration:
+                            const Duration(milliseconds: 250),
+                        curve: Curves.easeInOut,
+                        height: 62,
+                        width: 62,
                         decoration: BoxDecoration(
                           color: isSelected
                               ? AppColors.ink
                               : AppColors.surface,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius:
+                              BorderRadius.circular(19),
                           border: Border.all(
                             color: isSelected
                                 ? AppColors.gold
                                 : AppColors.border,
+                            width: isSelected ? 2 : 1,
                           ),
+                          boxShadow: isSelected
+                              ? [
+                                  BoxShadow(
+                                    color: AppColors.gold
+                                        .withValues(alpha: 0.18),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ]
+                              : [],
                         ),
+
                         child: Icon(
                           categoryIcons[index],
                           color: isSelected
                               ? AppColors.gold
                               : AppColors.textMuted,
-                          size: 26,
+                          size: 27,
                         ),
                       ),
+
                       const SizedBox(height: 8),
-                      Text(
-                        controller.categories[index],
+
+                      AnimatedDefaultTextStyle(
+                        duration:
+                            const Duration(milliseconds: 200),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: isSelected
@@ -92,6 +116,9 @@ class CategorySection extends StatelessWidget {
                           color: isSelected
                               ? AppColors.ink
                               : AppColors.textMuted,
+                        ),
+                        child: Text(
+                          controller.categories[index],
                         ),
                       ),
                     ],
