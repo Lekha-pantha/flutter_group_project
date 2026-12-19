@@ -7,15 +7,15 @@ import 'screens/splash/splash_page.dart';
 
 import 'screens/cart/controllers/cart_controller.dart';
 import 'screens/wishlist/wishlist_controller.dart';
+import 'screens/home/controllers/home_controller.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Register Cart Controller globally
+  // Register controllers globally
   Get.put(CartController(), permanent: true);
-
-  // Register Wishlist Controller globally
   Get.put(WishlistController(), permanent: true);
+  Get.put(HomeController(), permanent: true);
 
   runApp(const PoshakApp());
 }

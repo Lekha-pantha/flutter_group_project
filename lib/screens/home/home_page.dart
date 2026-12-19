@@ -31,17 +31,16 @@ class _HomePageState extends State<HomePage> {
   int selectedIndex = 2;
 
   @override
-  void initState() {
-    super.initState();
-    controller = Get.put(HomeController());
-  }
+void initState() {
+  super.initState();
+  controller = Get.find<HomeController>();
+}
 
   @override
-  void dispose() {
-    _scrollController.dispose();
-    Get.delete<HomeController>();
-    super.dispose();
-  }
+void dispose() {
+  _scrollController.dispose();
+  super.dispose();
+}
 
   // Scroll to Categories
   void scrollToCategories() {
