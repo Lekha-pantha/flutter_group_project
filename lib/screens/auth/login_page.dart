@@ -1,3 +1,4 @@
+
 import 'package:basket/navigation/main_navigation.dart';
 import 'package:flutter/material.dart';
 
@@ -9,7 +10,6 @@ import '../../widgets/primary_button.dart';
 import '../../widgets/social_button.dart';
 import 'forgot_password_page.dart';
 import 'register_page.dart';
-// import '../home/home_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -22,33 +22,9 @@ class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
+
   bool _remember = false;
   bool _loading = false;
-
-  @override
-  void dispose() {
-    _emailCtrl.dispose();
-    _passCtrl.dispose();
-    super.dispose();
-  }
-
-  // Future<void> _login() async {
-  //   FocusScope.of(context).unfocus();
-  //   if (!_formKey.currentState!.validate()) return;
-
-  //   setState(() => _loading = true);
-
-  //   // TODO: call your login API here.
-  //   // If _remember is true, store the token (flutter_secure_storage).
-  //   await Future.delayed(const Duration(seconds: 1));
-
-  //   if (!mounted) return;
-  //   setState(() => _loading = false);
-  //   ScaffoldMessenger.of(context)
-  //       .showSnackBar(const SnackBar(content: Text('Login successful (demo)')));
-  // }
-
-  //replace above code by pradip to redirect to home page after login
 
   Future<void> _login() async {
     FocusScope.of(context).unfocus();
@@ -57,25 +33,31 @@ class _LoginPageState extends State<LoginPage> {
 
     setState(() => _loading = true);
 
-    // Simulate login for demo purposes
-    await Future.delayed(const Duration(seconds: 1));
+    try {
+      // Simulate login for demo purposes
+      await Future.delayed(const Duration(seconds: 1));
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-  // Navigate to Home Screen
-  Navigator.pushReplacement(
-    context,
-    MaterialPageRoute(builder: (context) => const MainNavigation()),
-  );
-}
+      // Navigate to MainNavigation after login
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const MainNavigation(),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _loading = false);
+      }
+    }
+  }
 
-    setState(() => _loading = false);
-
-    // Navigate to Home Screen
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const HomePage()),
-    );
+  @override
+  void dispose() {
+    _emailCtrl.dispose();
+    _passCtrl.dispose();
+    super.dispose();
   }
 
   @override
@@ -195,7 +177,9 @@ class _LoginPageState extends State<LoginPage> {
                 TextButton(
                   onPressed: () => Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const RegisterPage()),
+                    MaterialPageRoute(
+                      builder: (_) => const RegisterPage(),
+                    ),
                   ),
                   child: const Text(
                     'Create account',

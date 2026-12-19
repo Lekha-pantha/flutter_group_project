@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:basket/core/app_colors.dart';
-import 'package:basket/screens/cart/controllers/cart_screen.dart';
-import 'package:basket/screens/wishlist/wishlist_screen.dart';
 
 import 'controllers/home_controller.dart';
 import 'widgets/home_header.dart';
@@ -12,7 +10,6 @@ import 'widgets/home_search_bar.dart';
 import 'widgets/promo_banner.dart';
 import 'widgets/category_section.dart';
 import 'widgets/product_section.dart';
-import 'widgets/custom_bottom_navbar.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -26,88 +23,18 @@ class _HomePageState extends State<HomePage> {
 
   final ScrollController _scrollController = ScrollController();
 
-  final GlobalKey _categoryKey = GlobalKey();
-
-  int selectedIndex = 2;
-
   @override
-void initState() {
-  super.initState();
-  controller = Get.find<HomeController>();
-}
+  void initState() {
+    super.initState();
 
-  @override
-void dispose() {
-  _scrollController.dispose();
-  super.dispose();
-}
-
-  // Scroll to Categories
-  void scrollToCategories() {
-    final categoryContext = _categoryKey.currentContext;
-
-    if (categoryContext != null) {
-      Scrollable.ensureVisible(
-        categoryContext,
-        duration: const Duration(milliseconds: 600),
-        curve: Curves.easeInOut,
-      );
-    }
+    // Use the globally registered HomeController
+    controller = Get.find<HomeController>();
   }
 
-  // Scroll to Home top
-  void scrollToHome() {
-    _scrollController.animateTo(
-      0,
-      duration: const Duration(milliseconds: 600),
-      curve: Curves.easeInOut,
-    );
-  }
-
-  // Handle bottom navigation clicks
-  void handleNavigation(int index) {
-    setState(() {
-      selectedIndex = index;
-    });
-
-    switch (index) {
-      case 0:
-        scrollToCategories();
-        break;
-
-      case 1:
-        Get.to(() => WishlistScreen())?.then((_) {
-          if (mounted) {
-            setState(() => selectedIndex = 2);
-          }
-        });
-        break;
-
-      case 2:
-        scrollToHome();
-        break;
-
-      case 3:
-        Get.to(() => CartScreen())?.then((_) {
-          if (mounted) {
-            setState(() => selectedIndex = 2);
-          }
-        });
-        break;
-
-      case 4:
-        Get.snackbar(
-          'Profile',
-          'Profile page coming soon!',
-          snackPosition: SnackPosition.BOTTOM,
-          margin: const EdgeInsets.all(12),
-        );
-
-        setState(() {
-          selectedIndex = 2;
-        });
-        break;
-    }
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -140,11 +67,8 @@ void dispose() {
               const SizedBox(height: 25),
 
               // Categories section
-              KeyedSubtree(
-                key: _categoryKey,
-                child: CategorySection(
-                  controller: controller,
-                ),
+              CategorySection(
+                controller: controller,
               ),
 
               const SizedBox(height: 25),
@@ -178,12 +102,6 @@ void dispose() {
             ],
           ),
         ),
-      ),
-
-      // Clickable animated bottom navigation
-      bottomNavigationBar: CustomBottomNavbar(
-        selectedIndex: selectedIndex,
-        onItemSelected: handleNavigation,
       ),
     );
   }
